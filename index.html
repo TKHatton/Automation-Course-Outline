@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automation Fundamentals: Course Documentation | SHE IS AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: #1a1a1a;
+            background: #ffffff;
+        }
+        
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0,0,0,0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        /* Navigation */
+        nav {
+            background: #1a1a1a;
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #E91E8C;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: #f8f8f8;
+            padding: 100px 40px 80px;
+        }
+        
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 30px;
+            color: #1a1a1a;
+            line-height: 1.2;
+        }
+        
+        .hero-content p {
+            font-size: 1.3rem;
+            color: #555;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        .course-meta {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .meta-icon {
+            width: 50px;
+            height: 50px;
+            background: #1a1a1a;
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .meta-text strong {
+            display: block;
+            color: #1a1a1a;
+            font-size: 1.1rem;
+        }
+        
+        .meta-text span {
+            color: #777;
+        }
+        
+        /* Gear Animation */
+        .hero-visual {
+            position: relative;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .gear-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .gear {
+            position: absolute;
+            border-radius: 50%;
+            border: 12px solid #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: rotate 10s linear infinite;
+        }
+        
+        .gear::before,
+        .gear::after {
+            content: '';
+            position: absolute;
+            background: #1a1a1a;
+        }
+        
+        .gear::before {
+            width: 20%;
+            height: 100%;
+            left: 40%;
+        }
+        
+        .gear::after {
+            width: 100%;
+            height: 20%;
+            top: 40%;
+        }
+        
+        .gear-large {
+            width: 200px;
+            height: 200px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .gear-medium {
+            width: 140px;
+            height: 140px;
+            top: 20%;
+            right: 15%;
+            animation: rotate-reverse 8s linear infinite;
+        }
+        
+        .gear-small {
+            width: 100px;
+            height: 100px;
+            bottom: 15%;
+            left: 10%;
+            animation: rotate-reverse 6s linear infinite;
+        }
+        
+        .gear-label {
+            position: absolute;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            font-weight: 600;
+            font-size: 0.9rem;
+            z-index: 10;
+        }
+        
+        .label-1 {
+            top: 10%;
+            left: 5%;
+        }
+        
+        .label-2 {
+            top: 30%;
+            right: 5%;
+        }
+        
+        .label-3 {
+            bottom: 10%;
+            left: 15%;
+        }
+        
+        @keyframes rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        @keyframes rotate-reverse {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(-360deg); }
+        }
+        
+        /* Section Styling */
+        section {
+            padding: 80px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            margin-bottom: 60px;
+        }
+        
+        .section-tag {
+            color: #E91E8C;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+        
+        .section-description {
+            font-size: 1.2rem;
+            color: #555;
+            max-width: 800px;
+        }
+        
+        /* Philosophy Section */
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .philosophy-card {
+            background: #f8f8f8;
+            padding: 40px;
+            border-radius: 12px;
+            border-left: 4px solid #E91E8C;
+        }
+        
+        .philosophy-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+        
+        .philosophy-card p {
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        /* Format Options */
+        .formats-section {
+            background: #f8f8f8;
+            padding: 80px 40px;
+        }
+        
+        .formats-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .formats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .format-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+        
+        .format-card:hover {
+            border-color: #E91E8C;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .format-header {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .format-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #1a1a1a;
+        }
+        
+        .format-hours {
+            font-size: 1.1rem;
+            color: #E91E8C;
+            font-weight: 600;
+        }
+        
+        .format-description {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        
+        .format-details {
+            margin-top: 20px;
+        }
+        
+        .format-details strong {
+            display: block;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            margin-top: 15px;
+        }
+        
+        .format-details p {
+            color: #666;
+            margin-bottom: 5px;
+            padding-left: 15px;
+        }
+        
+        /* Modules Section */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .module-card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+        
+        .module-card:hover {
+            border-color: #1a1a1a;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+        
+        .module-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #1a1a1a;
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .module-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+        
+        .module-card p {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+        
+        .module-topics {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .module-topics strong {
+            display: block;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        
+        .module-topics ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .module-topics li {
+            color: #666;
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .module-topics li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #E91E8C;
+        }
+        
+        /* Ethics Section */
+        .ethics-section {
+            background: #1a1a1a;
+            color: white;
+            padding: 80px 40px;
+        }
+        
+        .ethics-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .ethics-intro {
+            max-width: 900px;
+            margin-bottom: 60px;
+        }
+        
+        .ethics-intro h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 20px;
+        }
+        
+        .ethics-intro p {
+            font-size: 1.2rem;
+            color: #ccc;
+            line-height: 1.8;
+        }
+        
+        .ethics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .ethics-card {
+            background: rgba(255,255,255,0.05);
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .ethics-icon {
+            width: 60px;
+            height: 60px;
+            background: white;
+            color: #1a1a1a;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        
+        .ethics-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: #E91E8C;
+        }
+        
+        .ethics-card p {
+            color: #bbb;
+            line-height: 1.7;
+        }
+        
+        /* Outcomes Section */
+        .outcomes-section {
+            background: white;
+        }
+        
+        .outcomes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .outcome-card {
+            display: flex;
+            gap: 20px;
+            padding: 25px;
+            background: #f8f8f8;
+            border-radius: 8px;
+            border-left: 3px solid #E91E8C;
+        }
+        
+        .outcome-icon {
+            width: 30px;
+            height: 30px;
+            background: #1a1a1a;
+            color: white;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: 700;
+        }
+        
+        .outcome-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: #888;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        footer p {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-visual {
+                height: 400px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .philosophy-grid,
+            .formats-grid,
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .course-meta {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">SHE IS AI</div>
+            <ul class="nav-links">
+                <li><a href="#philosophy">Teaching Philosophy</a></li>
+                <li><a href="#formats">Format Options</a></li>
+                <li><a href="#modules">What You'll Learn</a></li>
+                <li><a href="#ethics">Ethics Framework</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Automation Fundamentals Course Documentation</h1>
+                <p>This course teaches team members to think like automation architects by mastering process visualization before tool selection. Built on SHE IS AI's ethics framework, this documentation outlines our teaching approach for accessible, inclusive automation education.</p>
+                
+                <div class="course-meta">
+                    <div class="meta-item">
+                        <div class="meta-icon">📚</div>
+                        <div class="meta-text">
+                            <strong>8 Modules</strong>
+                            <span>Progressive learning path</span>
+                        </div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-icon">⏱️</div>
+                        <div class="meta-text">
+                            <strong>4 Formats</strong>
+                            <span>6-24 hours total</span>
+                        </div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-icon">🌍</div>
+                        <div class="meta-text">
+                            <strong>Accessible</strong>
+                            <span>Built for all learning styles</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="gear-container">
+                    <div class="gear gear-large">
+                        <span style="font-weight: 700; color: #1a1a1a;">PROCESS</span>
+                    </div>
+                    <div class="gear gear-medium"></div>
+                    <div class="gear gear-small"></div>
+                    
+                    <div class="gear-label label-1">Map First</div>
+                    <div class="gear-label label-2">Build Smart</div>
+                    <div class="gear-label label-3">Automate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="philosophy">
+        <div class="section-header">
+            <div class="section-tag">Teaching Philosophy</div>
+            <h2 class="section-title">Why This Approach Works</h2>
+            <p class="section-description">Most automation training teaches tool-clicking. We teach strategic thinking. Here's what makes this course different and why it better serves diverse learners.</p>
+        </div>
+        
+        <div class="philosophy-grid">
+            <div class="philosophy-card">
+                <h3>Process-First, Tools-Second</h3>
+                <p>We begin with visual process mapping using exercises like "making a peanut butter sandwich" to reveal hidden assumptions. Team members learn to see the complete workflow before selecting any automation tools. This approach serves learners who need to understand the "why" before the "how," and accommodates different cognitive processing styles.</p>
+            </div>
+            
+            <div class="philosophy-card">
+                <h3>Learning Through Breaking & Fixing</h3>
+                <p>We intentionally introduce errors so learners develop troubleshooting skills rather than discovering them by accident. Participants practice reading error logs, debugging failed workflows, and recovering from mistakes in a safe environment. This method reduces anxiety around "doing it wrong" and builds genuine confidence.</p>
+            </div>
+            
+            <div class="philosophy-card">
+                <h3>Quick Wins Build Confidence</h3>
+                <p>Learners build a working 3-tool automation on day one, regardless of prior experience. This early success builds confidence before layering complexity. Progressive difficulty ensures no one is left behind while advanced learners stay engaged through increasingly sophisticated challenges.</p>
+            </div>
+            
+            <div class="philosophy-card">
+                <h3>Decision-Making Framework</h3>
+                <p>Rather than memorizing tool features, learners develop a personal "cheat sheet" for scenario-based tool selection. This framework transfers across different automation platforms and adapts as new tools emerge, teaching strategic thinking rather than rote memorization.</p>
+            </div>
+            
+            <div class="philosophy-card">
+                <h3>Multiple Access Points</h3>
+                <p>Course materials work across different abilities, technological contexts, and learning preferences. Content is provided in multiple formats, examples come from diverse industries and cultural contexts, and accommodations are built in from the start rather than retrofitted.</p>
+            </div>
+            
+            <div class="philosophy-card">
+                <h3>Ethics Integrated Throughout</h3>
+                <p>Every module addresses ethical considerations including data privacy, human dignity in automated processes, and community impact. Ethics isn't a separate module—it's woven into every decision point, teaching learners to build automations that empower rather than exploit.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="formats" class="formats-section">
+        <div class="formats-container">
+            <div class="section-header">
+                <div class="section-tag">Delivery Options</div>
+                <h2 class="section-title">Four Format Options</h2>
+                <p class="section-description">Choose the format that best serves your team's schedule and learning needs. All formats cover the same core concepts with varying depth and practice time.</p>
+            </div>
+            
+            <div class="formats-grid">
+                <div class="format-card">
+                    <div class="format-header">
+                        <h3 class="format-title">One-Day Sprint</h3>
+                        <div class="format-hours">6-8 Hours Total</div>
+                    </div>
+                    <p class="format-description">Single full day, intensive workshop format providing foundational understanding and hands-on practice.</p>
+                    <div class="format-details">
+                        <strong>Morning Session (3-4 hours):</strong>
+                        <p>• Automation fundamentals and real-world applications</p>
+                        <p>• Process mapping workshop with guided exercises</p>
+                        <p>• Toolkit overview and decision-tree introduction</p>
+                        
+                        <strong>Afternoon Session (3-4 hours):</strong>
+                        <p>• First guided automation build (3 tools)</p>
+                        <p>• Core building blocks crash course</p>
+                        <p>• Troubleshooting practice</p>
+                        
+                        <strong>Best suited for:</strong>
+                        <p>Corporate training sessions, conference workshops, rapid team introduction, or pilot programs testing interest</p>
+                        
+                        <strong>Considerations:</strong>
+                        <p>High intensity with limited time for concepts to sink in. Best as introduction followed by self-paced learning.</p>
+                    </div>
+                </div>
+                
+                <div class="format-card">
+                    <div class="format-header">
+                        <h3 class="format-title">Weekend Intensive</h3>
+                        <div class="format-hours">12-14 Hours Total</div>
+                    </div>
+                    <p class="format-description">Saturday + Sunday format providing comprehensive coverage with hands-on practice and troubleshooting sessions.</p>
+                    <div class="format-details">
+                        <strong>Day 1 (6-7 hours):</strong>
+                        <p>• Fundamentals and extensive process mapping practice</p>
+                        <p>• Toolkit overview with platform demonstrations</p>
+                        <p>• First guided automation build with multiple examples</p>
+                        
+                        <strong>Day 2 (6-7 hours):</strong>
+                        <p>• Core building blocks: webhooks, JSON, conditionals</p>
+                        <p>• Progressive builds (3-tool → 5-tool)</p>
+                        <p>• Dedicated troubleshooting and debugging session</p>
+                        
+                        <strong>Best suited for:</strong>
+                        <p>Teams needing rapid upskilling, hackathon-style learning, or concentrated skill development</p>
+                        
+                        <strong>Considerations:</strong>
+                        <p>Balances intensity with sufficient practice time. Overnight break allows processing before day two.</p>
+                    </div>
+                </div>
+                
+                <div class="format-card">
+                    <div class="format-header">
+                        <h3 class="format-title">4-Week Intensive</h3>
+                        <div class="format-hours">12-16 Hours Total</div>
+                    </div>
+                    <p class="format-description">3-4 hours per week over one month, with daily 15-30 minute practice exercises between sessions.</p>
+                    <div class="format-details">
+                        <strong>Week 1: Foundations + Process Mapping</strong>
+                        <p>• Live session covers fundamentals and mapping workshop</p>
+                        <p>• Daily tasks: Map one personal process per day</p>
+                        
+                        <strong>Week 2: Tools + First Build</strong>
+                        <p>• Toolkit overview and guided 3-tool automation</p>
+                        <p>• Daily tasks: Modify and test the automation</p>
+                        
+                        <strong>Week 3: Building Blocks + 5-Tool Project</strong>
+                        <p>• Webhooks, JSON, conditionals, databases</p>
+                        <p>• Daily tasks: Build progressively complex automation</p>
+                        
+                        <strong>Week 4: Capstone + Operations</strong>
+                        <p>• Present designs, build personal projects</p>
+                        <p>• Daily tasks: Complete and document automation</p>
+                        
+                        <strong>Best suited for:</strong>
+                        <p>Professional development programs, remote teams, or skill-building with practice time between sessions</p>
+                        
+                        <strong>Considerations:</strong>
+                        <p>Sustained engagement required but allows concepts to sink in. Practice time enables skill solidification.</p>
+                    </div>
+                </div>
+                
+                <div class="format-card">
+                    <div class="format-header">
+                        <h3 class="format-title">8-Week Comprehensive</h3>
+                        <div class="format-hours">16-24 Hours Total</div>
+                    </div>
+                    <p class="format-description">2-3 hours per week over two months, with weekly practice projects and peer collaboration.</p>
+                    <div class="format-details">
+                        <strong>Weeks 1-2: Understanding + Process Design</strong>
+                        <p>• Fundamentals, examples, deep process mapping</p>
+                        <p>• Projects: Document and map 2-3 work processes</p>
+                        
+                        <strong>Weeks 3-4: Toolkit + First Automations</strong>
+                        <p>• Tool categories, guided builds, troubleshooting</p>
+                        <p>• Projects: Build and test 3-tool automations</p>
+                        
+                        <strong>Weeks 5-6: Advanced Building Blocks</strong>
+                        <p>• APIs, webhooks, JSON, databases, logic</p>
+                        <p>• Projects: Build 5-7 tool automations with data</p>
+                        
+                        <strong>Weeks 7-8: Capstone + Real-World Operations</strong>
+                        <p>• Presentations, monitoring, maintenance, scaling</p>
+                        <p>• Projects: Complete automation solution</p>
+                        
+                        <strong>Best suited for:</strong>
+                        <p>Certification programs, deep skill development, or building automation culture within organizations</p>
+                        
+                        <strong>Considerations:</strong>
+                        <p>Longest commitment but produces most confident automation builders. Time for reflection and skill integration.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="modules">
+        <div class="section-header">
+            <div class="section-tag">Curriculum Overview</div>
+            <h2 class="section-title">What You'll Actually Teach</h2>
+            <p class="section-description">Eight progressive modules that transform learners from automation-curious to automation-confident. Each module builds on previous concepts while introducing new complexity.</p>
+        </div>
+        
+        <div class="modules-grid">
+            <div class="module-card">
+                <div class="module-number">1</div>
+                <h3>Understanding Automation</h3>
+                <p>Establish foundation by defining what automation is and isn't, exploring real-world applications, and developing critical thinking about when automation serves versus harms.</p>
+                <div class="module-topics">
+                    <strong>Key Topics:</strong>
+                    <ul>
+                        <li>Defining automation and its applications</li>
+                        <li>Real-world examples across industries</li>
+                        <li>When to automate vs. when not to</li>
+                        <li>ROI thinking and ethical considerations</li>
+                        <li>Impact on human roles and dignity</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="module-card">
+                <div class="module-number">2</div>
+                <h3>Process Mapping & Wireframing</h3>
+                <p>The foundational skill: breaking down processes into visual maps before touching any tools. This is where competitive advantage begins.</p>
+                <div class="module-topics">
+                    <strong>Key Topics:</strong>
+                    <ul>
+                        <li>"Peanut butter sandwich" exercise</li>
+                        <li>Mapping learner workflows and processes</li>
+                        <li>Creating visual process maps</li>
+                        <li>Identifying decision points and data flows</li>
+                        <li>Peer review and critique practice</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="module-card">
+                <div class="module-number">3</div>
+                <h3>The Automation Toolkit</h3>
+                <p>Survey of tool categories and development of personal decision-tree for scenario-based tool selection.</p>
+                <div class="module-topics">
+                    <strong>Key Topics:</strong>
+                    <ul>
+                        <li>Categories: triggers, actions, logic, storage</li>
+                        <li>Platform overview and comparisons</li>
+                        <li>Understanding nodes/steps concept</li>
+                        <li>Decision-tree cheat sheet development</li>
+                        <li>Evaluating tools for accessibility</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="module-card">
+                <div class="module-number">4</div>
+                <h3>First Automation (Guided Build)</h3>
+                <p>Hands-on construction of simple 3-tool automation experiencing complete lifecycle: setup, test, break, debug, fix, celebrate.</p>
+                <div class="module-topics">
+                    <strong>Key Topics:</strong>
+                    <ul>
+                        <li>Simple 3-tool automation build</li>
+                        <li>Full cycle experience</li>
+                        <li>Common errors and troubleshooting</li>
+                        <li>Reading logs and debugging</li>
+                        <li>Success celebration and reflection</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="module-card">
+                <div class="module-number">5</div>
+                <h3>Core Building Blocks</h3>
+                <p>Deep dive into essential automation components that appear across all platforms and use cases.</p>
+                <div class="module-topics">
+                    <strong>Key Topics:</strong>
+                    <ul>
+                        <li>Webhooks & API basics</li>
+                        <li>Data formatting & JSON language</li>
+                        <li>Conditional logic (if/then, filters)</li>
+                        <li>Database fundamentals</li>
+                        <li>Error handling and notifications</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="module-card">
+                <div class="module-number">6</div>
+                <h3>Tool-Specific Deep Dive</h3>
+                <p>Platform mastery with focus on most commonly used features and scenario-based application.</p>
+                <div class="module-topics">
+                    <strong>Key Topics:</strong>
+                    <ul>
+                        <li>Platform node library overview</li>
+                        <li>Most commonly used nodes</li>
+                        <li>Cheat sheet applied to scenarios</li>
+                        <li>Building 3-5 common patterns</li>
+                        <li>Platform-specific best practices</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="module-card">
+                <div class="module-number">7</div>
+                <h3>Progressive Complexity Projects</h3>
+                <p>Build increasingly sophisticated automations with guidance decreasing as competence increases.</p>
+                <div class="module-topics">
+                    <strong>Key Topics:</strong>
+                    <ul>
+                        <li>3-tool automation (daily task)</li>
+                        <li>5-tool automation (integrate database)</li>
+                        <li>7+ tool automation (conditional logic)</li>
+                        <li>Capstone: learner-designed automation</li>
+                        <li>Peer review and knowledge sharing</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="module-card">
+                <div class="module-number">8</div>
+                <h3>Real-World Operations</h3>
+                <p>Practical considerations for maintaining and scaling automations in production environments.</p>
+                <div class="module-topics">
+                    <strong>Key Topics:</strong>
+                    <ul>
+                        <li>Monitoring and maintenance strategies</li>
+                        <li>Version control and documentation</li>
+                        <li>Scaling considerations</li>
+                        <li>Security and privacy basics</li>
+                        <li>Building for team collaboration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ethics" class="ethics-section">
+        <div class="ethics-container">
+            <div class="ethics-intro">
+                <h2>Built on SHE IS AI's Ethics Framework</h2>
+                <p>This course embodies our organization's core values in every lesson. Ethics, equity, inclusion, and empowerment aren't add-ons—they're woven into how we teach automation thinking. This ensures learners build solutions that serve diverse communities rather than perpetuate existing inequalities.</p>
+            </div>
+            
+            <div class="ethics-grid">
+                <div class="ethics-card">
+                    <div class="ethics-icon">⚖️</div>
+                    <h3>Ethics</h3>
+                    <p>Every module includes ethical considerations. Learners explore how automation decisions affect human dignity, data privacy, and community benefit. We teach that technical competence without ethical grounding creates harm.</p>
+                </div>
+                
+                <div class="ethics-card">
+                    <div class="ethics-icon">🤝</div>
+                    <h3>Equity</h3>
+                    <p>Course design removes barriers to participation. Materials work across different abilities, technological contexts, and prior experience levels. Examples come from diverse industries and cultural contexts, not just tech.</p>
+                </div>
+                
+                <div class="ethics-card">
+                    <div class="ethics-icon">🌍</div>
+                    <h3>Inclusion</h3>
+                    <p>Multiple learning formats accommodate different cognitive styles, abilities, and preferences. Content includes diverse examples, accessible design, and recognition that expertise comes from many pathways.</p>
+                </div>
+                
+                <div class="ethics-card">
+                    <div class="ethics-icon">💪</div>
+                    <h3>Empowerment</h3>
+                    <p>Rather than creating dependency on instructors, we build independent problem-solvers. The decision-tree framework transfers across platforms, and troubleshooting practice builds genuine confidence.</p>
+                </div>
+                
+                <div class="ethics-card">
+                    <div class="ethics-icon">🔍</div>
+                    <h3>Transparency</h3>
+                    <p>We're explicit about what automation can and cannot do, where tools come from, and what data privacy considerations matter. No hidden complexity or "magic"—just clear explanation of how systems work.</p>
+                </div>
+                
+                <div class="ethics-card">
+                    <div class="ethics-icon">📊</div>
+                    <h3>Accountability</h3>
+                    <p>Learners track their own progress and receive clear feedback on skill development. We measure success through actual competence, not just completion, and adapt based on learner feedback.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="outcomes-section">
+        <div class="section-header">
+            <div class="section-tag">Learning Outcomes</div>
+            <h2 class="section-title">What Learners Will Be Able to Do</h2>
+            <p class="section-description">By completing this course, team members will demonstrate these practical competencies:</p>
+        </div>
+        
+        <div class="outcomes-grid">
+            <div class="outcome-card">
+                <div class="outcome-icon">✓</div>
+                <p>Map any repetitive process into a clear, visual workflow that reveals all decision points and data flows</p>
+            </div>
+            <div class="outcome-card">
+                <div class="outcome-icon">✓</div>
+                <p>Evaluate tasks to identify good automation candidates versus those better handled by humans</p>
+            </div>
+            <div class="outcome-card">
+                <div class="outcome-icon">✓</div>
+                <p>Select appropriate tools for specific scenarios using decision-tree framework</p>
+            </div>
+            <div class="outcome-card">
+                <div class="outcome-icon">✓</div>
+                <p>Build working automations integrating 5-7 different tools with proper error handling</p>
+            </div>
+            <div class="outcome-card">
+                <div class="outcome-icon">✓</div>
+                <p>Troubleshoot and debug broken automations independently using logs and systematic testing</p>
+            </div>
+            <div class="outcome-card">
+                <div class="outcome-icon">✓</div>
+                <p>Design complete automation solutions from scratch that serve authentic needs</p>
+            </div>
+            <div class="outcome-card">
+                <div class="outcome-icon">✓</div>
+                <p>Implement webhooks, APIs, databases, and conditional logic appropriately</p>
+            </div>
+            <div class="outcome-card">
+                <div class="outcome-icon">✓</div>
+                <p>Maintain and scale automations in production with proper monitoring and documentation</p>
+            </div>
+            <div class="outcome-card">
+                <div class="outcome-icon">✓</div>
+                <p>Evaluate automation decisions through ethical lens considering privacy, dignity, and community impact</p>
+            </div>
+            <div class="outcome-card">
+                <div class="outcome-icon">✓</div>
+                <p>Document automations clearly for team collaboration and knowledge transfer</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>This course documentation reflects SHE IS AI's commitment to ethical, accessible, inclusive automation education. Materials are designed to serve diverse learners across different abilities, technological contexts, and learning styles. All content aligns with our organization's ethics manual and accessibility standards.</p>
+    </footer>
+</body>
+</html>
